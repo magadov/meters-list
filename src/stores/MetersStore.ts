@@ -32,15 +32,11 @@ export const MetersStore = types
     get offset() {
       return (self.page - 1) * PAGE_SIZE;
     },
-    // Area ids of the currently loaded meters. Consumers use this to load the
-    // related addresses separately, without coupling it to the meters request.
     get areaIds(): string[] {
       return self.meters.map((meter) => meter.area).filter(Boolean);
     },
   }))
   .actions((self) => {
-    // Loads a page of meters only. Addresses (areas) are loaded separately by
-    // the UI so the meters request stays independent and lightweight.
     const loadPage = flow(function* (page: number) {
       self.status = 'loading';
       self.errorMessage = '';
@@ -50,6 +46,12 @@ export const MetersStore = types
           limit: PAGE_SIZE,
           offset: (page - 1) * PAGE_SIZE,
         });
+
+        try {
+          const types = Array.from(new Set(response.results.map((r) => r.meter_type)));
+          console.debug('Loaded meter types:', types);
+        } catch (e) {
+        }
 
         self.meters.replace(response.results);
         self.totalCount = response.count;

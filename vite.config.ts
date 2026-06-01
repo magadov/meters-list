@@ -6,9 +6,6 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        // Target HTTPS directly: the host 301-redirects HTTP to HTTPS, and
-        // following that cross-origin redirect from the browser breaks non-GET
-        // requests such as DELETE.
         target: 'https://showroom.eis24.me',
         changeOrigin: true,
         secure: false,

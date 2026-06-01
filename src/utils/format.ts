@@ -46,6 +46,10 @@ export function getMeterTypeLabel(meterType: string): string {
       return 'ХВС';
     case 'HotWaterAreaMeter':
       return 'ГВС';
+    case 'HeatAreaMeter':
+      return 'ТПЛ';
+    case 'ElectricAreaMeter':
+      return 'ЭЛДТ';
     default:
       return meterType;
   }

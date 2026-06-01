@@ -68,7 +68,6 @@ export const Th = styled.th`
   &:nth-child(5) {
     width: 150px;
   }
-  /* nth-child(6) is the address column — it absorbs the remaining width. */
   &:nth-child(7) {
     width: 220px;
   }
@@ -133,8 +132,6 @@ export const DeleteButton = styled.button`
   ${Row}:hover & {
     opacity: 1;
   }
-
-  /* show subtle red background on hover while keeping icon red */
   &:hover {
     background: rgba(198, 40, 40, 0.08);
     color: #b71c1c;

@@ -3,7 +3,6 @@ export type MeterType =
   | 'HotWaterAreaMeter'
   | string;
 
-// Raw meter as returned by the API.
 export interface RawMeter {
   id: string;
   _type: string[];
@@ -18,8 +17,6 @@ export interface MetersResponse {
   count: number;
   results: RawMeter[];
 }
-
-// Meter normalized into the shape the UI / store work with.
 export interface Meter {
   id: string;
   meter_type: MeterType;
@@ -30,8 +27,6 @@ export interface Meter {
   description: string;
 }
 
-// Raw area as returned by the API. The address is a single preformatted string
-// living under `house`, and the apartment under `str_number_full` ("кв. 105").
 export interface RawArea {
   id: string;
   number?: number;
@@ -47,8 +42,6 @@ export interface AreasResponse {
   count: number;
   results: RawArea[];
 }
-
-// Area normalized for display.
 export interface Area {
   id: string;
   address: string;
